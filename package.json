@@ -1,0 +1,24 @@
+{
+  "name": "movie-graph-rewritten",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Step-by-step rewrite of the i-Vis movie graph exercise.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "check": "node --check server.js && node --check public/app.js && node --check scripts/check-connection.js",
+    "check:connection": "node scripts/check-connection.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "neo4j-driver": "^5.28.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movie Graph Rewritten</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cytoscape-context-menus@4.2.1/cytoscape-context-menus.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Movie Dataset</p>
+          <h1>Movie Graph</h1>
+        </div>
+
+        <form id="graph-form" class="controls" autocomplete="off">
+          <label>
+            <span>Actor</span>
+            <input id="actor-input" name="actor" type="text" value="Tom Hanks" required />
+          </label>
+
+          <label class="degree-control">
+            <span>Actor number</span>
+            <input id="degree-input" name="degree" type="number" min="0" max="4" step="1" value="1" required />
+          </label>
+
+          <button id="load-button" type="submit">Load</button>
+        </form>
+      </header>
+
+      <section class="workspace" aria-label="Movie graph workspace">
+        <div class="graph-area">
+          <div class="graph-toolbar">
+            <p id="status-message" class="status-message">Checking Neo4j connection...</p>
+            <div class="toolbar-actions">
+              <span><strong id="node-count">0</strong> nodes</span>
+              <span><strong id="edge-count">0</strong> edges</span>
+              <button id="layout-button" type="button">Layout</button>
+              <button id="cluster-button" type="button">Cluster</button>
+              <button id="fit-button" type="button">Fit</button>
+              <button id="clear-button" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div id="cy" role="application" aria-label="Interactive movie graph"></div>
+        </div>
+
+        <aside class="details-panel" aria-label="Selection details">
+          <h2>Selection</h2>
+          <div id="details" class="details-empty">Nothing selected</div>
+
+          <div class="options-panel">
+            <h2>Options</h2>
+            <label class="option-control">
+              <span>New node placement</span>
+              <select id="placement-select">
+                <option value="near-source">Near clicked node</option>
+                <option value="origin">At 0,0</option>
+                <option value="layout-utilities">Layout utilities</option>
+                <option value="away-from-average">Away from incoming edges</option>
+              </select>
+            </label>
+
+            <label class="option-check">
+              <input id="incremental-layout-checkbox" type="checkbox" checked />
+              <span>Incremental layout</span>
+            </label>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/layout-base@2.0.1/layout-base.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cose-base@2.2.0/cose-base.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape-layout-utilities@1.1.1/cytoscape-layout-utilities.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape-fcose@2.2.0/cytoscape-fcose.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape-context-menus@4.2.1/cytoscape-context-menus.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
