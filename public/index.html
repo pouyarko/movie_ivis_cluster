@@ -6,7 +6,10 @@
     <title>Movie Graph Rewritten</title>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cytoscape-context-menus@4.2.1/cytoscape-context-menus.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/cytoscape-context-menus@4.2.1/cytoscape-context-menus.css"
+    />
   </head>
   <body>
     <main class="shell">
@@ -19,12 +22,27 @@
         <form id="graph-form" class="controls" autocomplete="off">
           <label>
             <span>Actor</span>
-            <input id="actor-input" name="actor" type="text" value="Tom Hanks" required />
+            <input
+              id="actor-input"
+              name="actor"
+              type="text"
+              value="Tom Hanks"
+              required
+            />
           </label>
 
           <label class="degree-control">
             <span>Actor number</span>
-            <input id="degree-input" name="degree" type="number" min="0" max="4" step="1" value="1" required />
+            <input
+              id="degree-input"
+              name="degree"
+              type="number"
+              min="0"
+              max="4"
+              step="1"
+              value="1"
+              required
+            />
           </label>
 
           <button id="load-button" type="submit">Load</button>
@@ -34,7 +52,9 @@
       <section class="workspace" aria-label="Movie graph workspace">
         <div class="graph-area">
           <div class="graph-toolbar">
-            <p id="status-message" class="status-message">Checking Neo4j connection...</p>
+            <p id="status-message" class="status-message">
+              Checking Neo4j connection...
+            </p>
             <div class="toolbar-actions">
               <span><strong id="node-count">0</strong> nodes</span>
               <span><strong id="edge-count">0</strong> edges</span>
@@ -45,7 +65,11 @@
             </div>
           </div>
 
-          <div id="cy" role="application" aria-label="Interactive movie graph"></div>
+          <div
+            id="cy"
+            role="application"
+            aria-label="Interactive movie graph"
+          ></div>
         </div>
 
         <aside class="details-panel" aria-label="Selection details">
@@ -60,13 +84,20 @@
                 <option value="near-source">Near clicked node</option>
                 <option value="origin">At 0,0</option>
                 <option value="layout-utilities">Layout utilities</option>
-                <option value="away-from-average">Away from incoming edges</option>
+                <option value="away-from-average">
+                  Away from incoming edges
+                </option>
               </select>
             </label>
 
             <label class="option-check">
               <input id="incremental-layout-checkbox" type="checkbox" checked />
               <span>Incremental layout</span>
+            </label>
+
+            <label class="option-check">
+              <input id="remove-isolated-checkbox" type="checkbox" />
+              <span>Remove isolated nodes when deleting</span>
             </label>
           </div>
         </aside>
